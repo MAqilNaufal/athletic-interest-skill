@@ -1,58 +1,108 @@
 ---
 name: athletic-interest-editorial-analysis
 description: "Plan and review evidence-led documentary video essays."
+version: 1.2.0
+author: MAqilNaufal, Hermes Agent
 license: MIT
+platforms: [linux, macos, windows]
+metadata:
+  hermes:
+    tags: [editorial, documentary, production]
+    related_skills: []
 ---
 
 # Editorial analysis for sports and business documentaries
 
-This is an independent editorial-analysis skill. It is not affiliated with Athletic Interest and does not reproduce that channel's media, branding, scripts, research corpus, or production assets.
+Use this skill to turn a factual question into an evidence-led documentary essay: research plan, script, visual asset plan, narration, music cues, sequence board, production brief, and independent review gates. It is an original method, not a recipe for reproducing any channel's protected expression, media, branding, scripts, or production assets.
 
-## Start with evidence and scope
+## When to use
 
-Verify the loaded skill pack before declaring prior work missing or starting production: resolve the local skill path and owning repository, inspect its HEAD and dirty state, compare the canonical remote revision, and inventory its reference documents and templates. A successful skill load does not prove the full published pack is present. If the local copy is stale and dirty, preserve its changes and read the published revision in an isolated location; do not reset or pull over another worker's edits. Load the relevant shot, asset, narration and music guidance from that verified revision before assigning production work. Distinguish the public generalized skill from the private research corpus: neither missing local reference files nor a compact SKILL.md proves the broader study was never packaged.
+- Developing a sports, business, finance, technology, or culture video essay whose factual claims need evidence.
+- Translating research and narration into an executable visual, voice, and music plan.
+- Diagnosing why a draft feels like a slide deck, repeats the voice-over, uses generic B-roll, or has music that fights narration.
+- Reviewing an animatic, render, or final mix against factual, editorial, technical, and audio gates.
 
-Reconcile historical coverage against the latest audit manifest, session checkpoints and skill revisions before stating how much reference research exists. Distinguish the corpus previously studied from files inspected in the current session; an early three-video archive must not overwrite later channel-wide findings. Recover and apply the broader editorial synthesis before producing a new film rather than asking the user to repeat completed research. Report coverage by canonical video ID and modality: list public titles inventoried, titles processed, and titles reviewed continuously with sound as separate counts. Keep archive-only IDs outside the public denominator. Full-duration shot detection establishes detector coverage, not viewing. If an earlier completion claim exceeds the ledger, retract it and give the verified scope. For a deep study, retain source hashes, replay commands, timestamped evidence and a versioned private snapshot; restore it into an empty directory and verify its manifest. State separately whether an authorized off-host copy has been restored—local recovery does not protect against host loss. Validate audio-analysis methods with silent controls: a system that invents music or percussion on silence cannot supply production rules about music/SFX, even if its speech recognition works.
+Do not use it to infer facts from unreviewed media, treat a transcript as a complete audiovisual review, or imitate a named creator's visual identity.
 
-Before requesting reference media again, recover the user's existing assets: search project memories with `mem-search.sh "athletic interest"` (or the relevant project keywords), inspect the returned study/archive records, search session history for attachment and Drive IDs, and check local media paths. Use recorded archive receipts or authenticated Drive access to recover the exact files, then verify them with `ffprobe`. A missing working directory or a blocked fresh YouTube download does not establish that previously supplied media is unavailable. Ask for a resend only after these recovery routes are checked; distinguish a recorded asset location from a successfully recovered file. Reuse the prior study as background, but inspect the recovered media before claiming a new shot-level review.
+## Required project dossier
 
-1. Define the question, stakes, named actors, and what would count as evidence before choosing a visual treatment.
-2. Keep metadata, transcript reading, sampled-frame inspection, continuous visual review, direct audio review, and full audiovisual review as separate states. Do not call extraction, captions, or contact sheets “watching.”
-3. Record source, date, rights status, exact subject, and whether an asset is proof, context, analogy, or reconstruction. A visually persuasive asset is not necessarily evidence.
-4. Label conclusions `measured`, `observed`, `inferred`, or `provisional`; preserve uncertainty and counterexamples.
+Create one folder for the episode and copy the files from `templates/` into it:
 
-See [research protocol](references/research-protocol.md) and [audiovisual review limits](references/audiovisual-review.md).
+- `production-brief.md` - audience, thesis, authorization, runtime, narrator, rights, budget, source cutoff, scope ledger and blockers.
+- `storyboard-contract.json` - machine-checkable cue/shot/renderer contract and exact-master gate receipts.
+- `claim-map.md` — claims, evidence, uncertainty, and section handoffs.
+- `asset-ledger.csv` — provenance, rights status, narrative role, and gaps.
+- `visual-asset-plan.csv` — asset class and treatment for every beat.
+- `narration-cue-map.csv` — complete spoken script, clone-take status, and final timing.
+- `music-cue-map.csv` — licensed/original instrumental selection and energy map.
+- `sequence-board.md` — shot-level visual operations and timing.
+- `review-gates.md` — technical, factual, editorial, and audio verdicts.
 
-## Develop the editorial argument
+Run `terminal(command="python3 scripts/validate_dossier.py <dossier>")` for planning structure, then add `--strict` before production and `--release` before final delivery. Fill the contract and brief first; untouched templates intentionally fail strict validation. A clean validation confirms dossier structure only; it is not factual, rights, voice, music, or artistic approval.
 
-Create an episode dossier before production: claim map, asset ledger, visual-asset plan, narration cue map, music cue map, sequence board, and independent review gates. For each narration cue, record the asset class/source/treatment and its visual job; generic B-roll cannot silently replace unavailable evidence. For any recorded or synthetic narration, render the actual lines first and measure each file's duration with `ffprobe`; do not fit a nominal runtime from word count or draft timing. Use those same measured segment starts and ends for shot boundaries and captions, leaving deliberate breaths, then inspect a frame-probe storyboard before the full render. When the user has authorized their own voice clone, use it as the final narrator unless they choose otherwise; keep reference audio and embeddings private, verify per-line ASR plus speaker similarity, then retime the sequence board from the final takes. Choose original or licensed instrumental music only after final VO timing; cue its energy, entry/exit, and ducking or silence around narration and source audio. See [episode dossier](references/episode-dossier.md).
+Read [episode dossier and operational safeguards](references/episode-dossier.md) before production, including prior-media recovery, measured narration, approved-baseline handling and resume checks.
 
-1. Build a claim map: opening question, supported answer, evidence, uncertainty, and the question handed to the next section.
-2. Build an asset board with provenance, clearance, narrative job, and production gaps. Do not use one generic image as evidence for several different claims.
-3. For each sequence, specify `argument -> visual evidence -> operation -> consequence`. Use the medium that serves the claim: footage for lived action, documents for attribution, diagrams for relationships, charts for measured change, and interviews for attributed testimony.
-4. Specify a mechanism before animating it: actors, units, constraints, movement, and consequence. Animation is not explanation.
-5. Keep visual continuity only while it aids comprehension. A deliberate cut, held frame, full-screen source, or change of medium is valid when it clarifies the argument.
-6. Let palette, type, texture, and framing serve the sequence rather than imitating a fixed channel look. Use original project identity.
-7. Treat audio as its own deliverable: narration clarity, clip sound, music, silence, and transitions require direct review. When a music arrangement is already scene-locked and self-modulates (thins under narration-heavy sections), do not layer a second chapter-gain or intensity pass on top of it — the two passes compound and double-duck the bed under the voice. Pick one thinning mechanism and keep the mixing sidechain as the only other gain mover.
+## Production control loop
 
-See [editorial framework](references/editorial-framework.md) and [production specification](references/production-specification.md).
+Treat the dossier as the film's source of truth and the encoded master as the thing being approved. Do not substitute a renderer's green status, a contact sheet, or a project preview for review of the actual delivery file.
 
-## Implement and review
+1. **Preflight the selected path.** Confirm the renderer/editor, fonts, codecs, asset paths, narration method, audio tools, output dimensions, frame rate, and available storage before building scenes. Record the exact toolchain and supported properties in the storyboard contract. Completion: a short probe can render, decode, and play with sound.
+2. **Choose one production route.** Mark each sequence material-led, footage/NLE, browser/canvas, compositor, or hybrid. The route follows the visual job: sourced action stays sourced; a mechanism can be diagrammed; a chart can be generated. Completion: every sequence has one route owner and no diagram silently replaces unavailable proof.
+3. **Build the hardest representative sequence first.** Use final narration timing, intended asset treatment, captions, music behavior, and transition into the next idea. Render a short encoded proof, inspect its full-resolution frames and listen to its delivered audio. Completion: the proof passes the relevant review gates or has a named revision decision; do not scale an unreviewed approach across the episode.
+4. **Lock approved contracts, not pixels by accident.** After the proof is accepted, retain its source, cue IDs, asset IDs, take hashes, timings, style decisions, and review receipt. A claim, take, asset, subtitle, or mix change invalidates only its dependent sequences plus downstream timing; it never inherits approval just because filenames remain the same.
+5. **Render and review in bounded units.** Use deterministic time, integer-frame boundaries, bounded retries, and resumable chunks. Before reusing a chunk, verify its dependency hashes, frame range, duration, decode, and audio alignment. Completion: every reused or newly rendered unit has an explicit receipt.
+6. **Inspect motion and sound before final encoding.** Inspect frame zero, cuts, transitions, full-resolution suspect frames, and normal-speed playback; listen to the delivered mix rather than inferring it from waveforms. Completion: no gate is passed by a proxy artifact or unreviewed audio.
+7. **Approve the exact master.** Technical, factual, editorial, and audio reviewers independently record the encoded master SHA256. Any picture, subtitle, fact, or mux change creates a new master and reopens affected gates. Completion: final approval, if granted, names the same hash that may be transferred or uploaded.
 
-- For an end-to-end film request, carry the job through script, final voice, measured edit, rendered master, independent review and the authorized upload. Reference analysis, a short sample, an upload utility and a launched synthesis process are intermediate deliverables—not completion. After each worker returns, inspect its actual output and advance the next dependency; an essay returned in place of an assigned artifact leaves that production stage open. Report progress with the concrete completed stage and current running stage, not repeated promises of future production.
-- Define the shared production contract before parallelizing script and renderer work: stable take IDs, exact spoken text, supported visual types and properties, source IDs, and measured start/end timestamps. Validate the real script against the renderer before full synthesis/render; a storyboard prose field that silently falls back to a generic scene is not an implemented shot. Freeze narration text once synthesis starts; corrections require regenerating the affected take and downstream timings.
-- When adapting an external motion-production repository, extract its portable control mechanisms—preflight probe, route selection, hardest-sequence proof, deterministic timing, dependency-aware resume, and exact-master review—rather than copying its renderer-specific commands or house style. Read its entry point and the workflow, verification, and recovery guidance before mapping each adopted mechanism to the episode dossier; a tool-specific green check is not an editorial gate in a different pipeline.
-- Choose a toolchain after the edit and asset plan; browser, NLE, compositor, canvas, and hybrid workflows are implementation choices, not styles.
-- For HTML work, make time deterministic, support reverse seeking, wait for assets and layout, and validate encoded output rather than DOM state.
-- Use the user's previously approved, published film as the production baseline before designing a replacement workflow. Match the actual published artifact to its source using title, runtime, archive receipts and encoded frames; similarly named projects, abandoned openers and earlier exports are not interchangeable. Recover its visual assets, staging, edit structure and caption treatment—not only its narration. Reuse the proven implementation where appropriate; do not silently replace photographic/editorial construction with a diagram generator.
-- Before scaling to a long film, render one complete representative short sequence against the approved baseline and obtain creative-direction feedback. Compare the same editorial job, source treatment, visual operation, continuity and density, not merely palette or a checklist of effects. When feedback accepts the opening but rejects the continuation, lock the accepted picture through its last frame; compare decoded frames against that master before delivery. Rebuild the rejected beat around an action with a visible consequence: for next-token prediction, let the chosen token enter the phone reply, then show the candidate continuations change. Text appearing over a stationary server photo explains neither step. Once the user accepts the sequence and requests the full film, use it as the opening and cut the remaining chapters to measured narration; do not restart the proof cycle. A technically valid render or an internal sampled-review pass does not override the user's rejection of its creative direction.
-- When a fix targets one shot, verify that shot at full resolution in the encoded output, not only in a downsampled contact sheet. A contact sheet's sampling interval and scale can hide a duplicated caption, a clipped overlay, or a text-on-asset collision that is obvious on the suspect frame itself. Render the specific frames and inspect them individually before re-encoding the whole timeline.
-- Reject a candidate that repeatedly resolves into headline-plus-panel layouts, generic product diagrams, or a source card as the main scene. Replace the sequence concept first: give each shot a distinct evidentiary or causal job, and make its visual operation intelligible without reading the heading. Audit which storyboard fields the renderer actually consumes; prose describing a causal operation is not implementation. For relationship explanations, retain the actors across successive beats and change obligations, flows or consequences rather than resetting cards. For documentary evidence, use inspected, attributed source excerpts rather than dressing newly typeset summaries as original documents. Prove the correction in one complete encoded sequence before expanding it across the film.
-- For the user's short editorial proofs, prioritize clean asset selection and one clear focal subject per shot. Choose assets with strong silhouettes, useful negative space and crops that expose the narrative subject; reduce competing cutouts, background detail and simultaneous labels rather than merely restyling them. Remove tiny lower-left informational overlays when requested, moving attribution to accompanying credits only where the source's terms permit; keep material factual qualifiers readable. Preserve an approved proof's pacing while revising its assets and composition, and deliver a lightweight preview alongside the full-resolution master.
-- Keep clean narration subtitles distinct from tiny credits, source footers and decorative labels. Inspect the approved film's actual subtitle placement, line length, contrast and entrance timing before recreating that treatment; do not infer its font or size without evidence. Use readable, short phrases with consistent safe margins and avoid duplicating the narration as headings or covering the focal subject. Removing small corner text does not authorize removing narration subtitles. Align captions to the selected spoken take and update them after pronunciation rewrites. For a music/SFX-only proof, do not fabricate speech subtitles; label any separate caption-style demonstration as a design test.
-- Treat reference fidelity as a publication gate for the user, not a cosmetic preference. Compare narration-specific staging, real visual evidence, causal reveals, media variety and continuity against the inspected reference sequence; a dark palette, successful encode or large count of diagram types does not establish the requested documentary quality. State the actual reference-review scope, never imply all videos were watched from sampled frames. Hold publication and revise failed sequences rather than lowering the creative bar to match the renderer.
-- Keep technical, factual, editorial, and audio verdicts independent. An unreviewed gate remains unreviewed. Label delivery as storyboard, animatic, rendered draft, or final film; an export is not approval. Public-upload authorization specifies destination and visibility, not approval of an unchecked master. Set final-artifact approval only after the required reviews, bound to the exact master hash; invalidate it after any audio, picture or factual change.
-- Resolve runtime after measured narration and before final music/edit lock. If it exceeds the requested duration, obtain an explicit exception or revise the edit; do not silently stretch speech or pad scenes. Carry an accepted exception into the acceptance criteria and chapter metadata so later reviewers do not reopen the same question. Re-cue music to the accepted duration and review any loop join and ending instead of automatically looping a shorter score.
-- Before handing over a proof, retain its editable source, assets or licensed recovery pointers, fonts, audio stems, timing data and master hash in an authorized non-pruned project workspace; a chat attachment is not an editable project. When the user asks to see a code-based edit, show the actual export with scrubbing, code-derived shot boundaries and the relevant assets and source-code excerpts. Label this a read-only process viewer, not a live editing timeline. On a resumed production request, inspect the existing process, latest progress log and output before launching anything. Preserve completed takes and validated chunks, prevent duplicate jobs, and report only observed progress—not the previous turn's promised pipeline. Keep updates brief: verified completed stage, current running stage, and concrete blocker if any.
+## Procedure
 
-See [quality review](references/quality-review.md) and [render reliability](references/render-reliability.md).
+0. **Verify scope and freshness.** Resolve installed realpath, owning repository, HEAD, dirty state and canonical remote revision. Preserve dirty work; inspect a pinned published copy separately if stale. Inventory the full pack, not just SKILL.md. Keep public guidance separate from private study receipts; record prior coverage and what this session actually inspected in the brief. A missing local file is not proof prior research never existed.
+1. **Frame the question.** State the question, stakes, audience, target duration, named actors, and what evidence could disprove the intended answer. Completion: the opening question is answerable and falsifiable.
+2. **Build the evidence base.** Record every source, date, scope, review level, and rights status in the claim map and asset ledger. Keep metadata, transcript reading, frame samples, continuous visual review, and direct listening distinct. Completion: every factual claim has a source or is explicitly marked provisional.
+3. **Choose the argument shape.** Select a causal chain, comparison, clue-and-reveal, or list only when it fits the evidence. Give every section one obstacle to remove and one handoff question. Completion: the section order makes the answer progressively clearer.
+4. **Write the spoken script.** Split the voice-over into retimable meaning units. Each unit must contain a claim or transition, one visual job, and a stated delivery intent. Completion: no line relies on generic B-roll or repeated headline text to carry its meaning.
+5. **Plan final user-clone VO.** Final narration uses the user's authorized private clone unless the user explicitly selects another narrator. Synthesize per-line takes, verify ASR and speaker similarity, then regenerate final cue times. Completion: the cue map records take, checks, and timing without committing private reference material.
+6. **Plan visual assets.** For each cue select a primary asset class: evidence, licensed context, original chart/diagram, disclosed reconstruction, or labelled generated illustration. Record treatment, credit, operation, and fallback. Completion: every visual is sourced and has an editorial job; missing exact assets stay blocked.
+7. **Specify the sequence operation.** For each beat, use `argument -> visual evidence -> operation -> consequence`. Name actor, resource, unit, relation, constraint, entry state, visible change, and result. Completion: the shot can be understood without its headline.
+8. **Map background music.** Select original or licensed instrumental music only after the final VO cue map exists. Map narrative state, energy, entry/exit, stems/edit points, and ducking or silence. Completion: music supports narrative contrast and cannot mask VO, quotes, or source audio.
+9. **Build an animatic before production polish.** Test the claim map, final cue timing, asset treatment, handoffs, and key mechanisms in playback. Completion: every section has a clear question, answer, and visual change.
+10. **Prove the hardest sequence.** Build and encode the most demanding representative passage before scaling production. Inspect full-resolution frames, transitions, and delivered audio against the dossier. Completion: the visual treatment has passed review or has a recorded revision decision.
+11. **Choose a toolchain after the plan.** Use footage/NLE for lived action, documents for attribution, charts for measured change, diagrams for mechanisms, and HTML/3D only where they clarify the operation. Completion: implementation serves the edit instead of substituting for it.
+12. **Run independent review gates.** Technical, factual, editorial, and audio approval are separate verdicts against the encoded master. Completion: every gate is `PASS`, `FAIL`, `UNREVIEWED`, or `BLOCKED`; none is implied by a successful export.
+13. **Package delivery accurately.** Label the result storyboard, animatic, draft, or final film. Preserve sources and project records according to rights and retention requirements. Completion: delivered status matches what was actually reviewed.
+
+## Visual and editorial rules
+
+- Use footage for lived action; documents and quotations for attribution; charts for measured changes; diagrams for relationships and mechanisms; interviews for attributed testimony.
+- Every shot must have a legible state change: comparison, transfer, accumulation, replacement, reordering, reveal, or a purposeful cut/hold. Sub-pixel drift is not motion.
+- Keep a comparison axis, actor, badge, or legend only while it improves comprehension. Cut when a new evidence class needs the frame.
+- Make designed quotations, reconstructions, and illustrative documents visibly distinct from authentic records.
+- Use an original project identity. Palette, type, texture, camera, and transition are tools for comprehension, not a fixed channel imitation.
+- Narration is led by the approved user clone. Retiming follows final take duration; never stretch old timing to fit it.
+- Treat background music as a cue-mapped mix element. Use original/licensed instrumental sources and direct listening to confirm its relationship with VO and source audio.
+
+## Reference materials
+
+- [Episode dossier and operational safeguards](references/episode-dossier.md): prior research/media recovery, measured takes, approved baselines, subtitles, music gain, and production resume checks.
+- [Workflow](references/workflow.md) — stage outputs and approval criteria.
+- [Visual asset direction](references/visual-asset-direction.md) — sourcing, selection, treatment, and fallback rules.
+- [Script and user voice](references/script-voice-direction.md) — spoken-script and authorized-clone contract.
+- [Background music](references/music-direction.md) — energy, license, cue, and mix rules.
+- [Shot grammar](references/shot-grammar.md) — editorial jobs and visual operations.
+- [Pacing and narration](references/pacing-and-narration.md) — practical beat construction.
+- [Troubleshooting](references/troubleshooting.md) — diagnose common draft failures.
+- [Research protocol](references/research-protocol.md) and [audiovisual review limits](references/audiovisual-review.md) — evidence boundaries.
+- [Editorial framework](references/editorial-framework.md) and [production specification](references/production-specification.md) — argument and build contract.
+- [Quality review](references/quality-review.md) and [render reliability](references/render-reliability.md) — final gates.
+
+## Verification
+
+- Dossier structure passes `scripts/validate_dossier.py`.
+- Each factual claim has evidence, scope, and uncertainty recorded.
+- Each sequence has an intelligible operation and consequence.
+- Every visual asset has a provenance, treatment, and narrative-role record.
+- Every narration cue has final-clone verification and retimed shot cues.
+- Every music cue has a source/license and ducking/silence plan.
+- The hardest representative sequence has an encoded proof and a recorded review decision before full-scale production.
+- Reused render chunks have matching contract/asset/take dependencies, duration, and decode receipts.
+- Delivered video passes all four independent review gates; unresolved gates stay labeled.
