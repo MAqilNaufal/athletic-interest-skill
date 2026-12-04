@@ -4,9 +4,9 @@ Use `PASS`, `FAIL`, `UNREVIEWED`, or `BLOCKED` for each gate. Do not average the
 
 | Gate | Evidence required | Common failure |
 |---|---|---|
-| Technical | Full decode, expected duration and aspect, visible assets, readable encoded frames, clean boundaries, and sync checks | Blank frame, cropped label, duplicate cadence, drift |
+| Technical | Full decode, expected duration and aspect, visible assets, readable encoded frames, clean boundaries, and sync checks | Blank frame, cropped label, duplicate cadence, drift. Enforce a fixed safe-area band (top/bottom/side) in the build itself and assert every text element's bounding rect stays inside it on every frame; forbid any decorative stroke from crossing the frame edge. A build that leaves clipping to the renderer silently ships text-on-asset collisions and edge-cropped captions — reject the build in code, not in review |
 | Factual | Claim, source, date, units, subject match, evidence/illustration distinction, and rights status | Generic image presented as proof, stale claim, unlabeled schematic |
-| Editorial | Candidate and reference compared by editorial job; clear question, proof, mechanism, and payoff | Decorative motion, repeated generic objects, slide resets, obscured mechanism |
+| Editorial | Candidate and reference compared by editorial job; clear question, proof, mechanism, and payoff | Decorative motion, repeated generic objects, slide resets, obscured mechanism. Near-identical consecutive frames (motion reduced to sub-pixel drift) are a cadence defect, not a beat |
 | Audio | Direct listening to the delivered mix, narration clarity, phrase timing, music, effects, silence, and transitions | Audio exists but was not listened to, voice masked by music |
 
 ## Before implementation
@@ -22,4 +22,13 @@ Prepare a claim map, source and rights inventory, narration cue map, annotated s
 5. Does the next section answer a genuinely new question?
 6. Has delivered audio been directly reviewed?
 
-After rejection, record the feedback, inspect the encoded sequence, and identify the smallest evidence-supported change. Do not treat a longer rule list or a successful export as artistic approval.
+## Reference parity vs production value
+
+When a candidate is measured against a reference film, separate two failures that need different responses:
+
+- **Wrong system** (different palette, wrong medium, panel layout instead of integrated scene) — fix by rebuilding to the reference's grammar.
+- **Right system, lower production value** (correct grammar, but primitives instead of textured objects, ambient light instead of a key/rim/fill rig, flat inserts instead of a continuous world) — this is not fixable by tweaking edges. Say so explicitly rather than claiming parity, and scope the remaining gap as a production-value gap (real 3D assets, lighting rig, unified world) before spending more rounds.
+
+## After rejection
+
+Record the feedback, inspect the encoded sequence, and identify the smallest evidence-supported change. Do not treat a longer rule list or a successful export as artistic approval.
